@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Trail Scribe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Trail Scribe</h1>
+    <p class="sub">The Author's Trail</p>
+  </header>
+
+  <section id="lock" class="panel">
+    <form id="lock-form">
+      <label for="username">Username</label>
+      <input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+      <p class="hint">Your session is kept in this tab only and ends after 12 hours.</p>
+      <p id="lock-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <main id="app" hidden>
+    <p class="row signed-in"><span id="who"></span><button type="button" id="sign-out">Sign out</button></p>
+    <section class="panel">
+      <form id="capture-form">
+        <p id="responding" class="responding" hidden><span id="responding-text"></span>
+          <button type="button" id="responding-cancel">Cancel</button></p>
+        <label for="utterance">Rambling</label>
+        <textarea id="utterance" rows="6" maxlength="20000" required
+          placeholder="Say it the way you'd say it. It's saved word for word."></textarea>
+        <div class="row">
+          <input id="title" type="text" maxlength="200" placeholder="Title (optional, first line if blank)">
+          <input id="tags" type="text" placeholder="Tags, comma separated">
+        </div>
+        <div class="row">
+          <select id="type" aria-label="Type"></select>
+          <select id="layer" aria-label="Layer"></select>
+          <button type="submit">Capture</button>
+        </div>
+        <p id="capture-status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <form id="search-form" class="row">
+        <input id="q" type="search" maxlength="200" placeholder="Search the trail">
+        <label class="check"><input id="crystal-only" type="checkbox"> Rulings only</label>
+        <button type="submit">Search</button>
+        <button type="button" id="show-all">Show all</button>
+      </form>
+    </section>
+
+    <section>
+      <ol id="trail" class="trail"></ol>
+      <button type="button" id="more" hidden>Load more</button>
+    </section>
+  </main>
+
+  <template id="bean-tpl">
+    <li class="bean">
+      <div class="meta"><span class="kind"></span><span class="when"></span><span class="state"></span></div>
+      <h2 class="title"></h2>
+      <p class="nucleus"></p>
+      <p class="tags"></p>
+      <p class="via"></p>
+      <div class="row actions">
+        <button type="button" class="hold">Hold 3s to crystallize</button>
+        <button type="button" class="challenge">Challenge</button>
+        <button type="button" class="supersede">Replace</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
