@@ -1,0 +1,31 @@
+:root { --bg: #0b1016; --panel: #121a23; --line: #1f2b38; --text: #d7e3ee; --muted: #7d8fa1; --accent: #00d9ff; --crystal: #b58cff; --error: #ff6b6b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+header { padding: 20px 16px 4px; max-width: 760px; margin: 0 auto; }
+h1 { margin: 0; color: var(--accent); font-size: 22px; letter-spacing: 0.04em; }
+.sub { margin: 0; color: var(--muted); }
+main, #lock { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 14px auto; max-width: 760px; }
+label { display: block; color: var(--muted); margin-bottom: 6px; }
+label.check { display: flex; align-items: center; gap: 6px; margin: 0; }
+input, textarea, select, button { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+textarea { width: 100%; resize: vertical; }
+button { cursor: pointer; border-color: var(--accent); color: var(--accent); }
+button:hover { background: #0f1c26; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+.row input[type=text], .row input[type=search] { flex: 1 1 200px; }
+.hint, .status { color: var(--muted); margin: 8px 0 0; }
+.error { color: var(--error); margin: 8px 0 0; }
+.trail { list-style: none; padding: 0; margin: 0; }
+.bean { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 10px 0; }
+.bean.crystallized { border-left-color: var(--crystal); }
+.meta { display: flex; gap: 12px; color: var(--muted); font-size: 13px; }
+.state { margin-left: auto; }
+.bean.crystallized .state { color: var(--crystal); }
+.title { font-size: 16px; margin: 6px 0; }
+.nucleus { white-space: pre-wrap; margin: 6px 0; }
+.tags { color: var(--muted); font-size: 13px; margin: 4px 0 8px; }
+.hold { position: relative; overflow: hidden; border-color: var(--crystal); color: var(--crystal); }
+.hold .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(181, 140, 255, 0.25); pointer-events: none; }
+.hold.holding .fill { width: 100%; transition: width 3s linear; }
+#more { display: block; margin: 12px auto; }

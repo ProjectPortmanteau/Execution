@@ -14,6 +14,10 @@ app.use(bodyParser.json());
 // Serve static frontend files from public/
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Trail Scribe: token-locked capture API at /api/trail, page at /trail.
+// See trail-scribe/README.md.
+require('./trail-scribe').mountTrailScribe(app);
+
 const PORT = process.env.PORT || 3000;
 
 // In-memory feedback store (until DB is connected)
