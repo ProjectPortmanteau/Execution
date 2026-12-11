@@ -1,11 +1,16 @@
 // Trail Scribe entry point.
-//   API:  /api/trail/*  (token locked)
-//   Page: /trail        (static; asks for the token, keeps it in this tab only)
+//   API:  /api/trail/*  (author sign-in; argon2id passwords, needs Node 24.7+)
+//   Page: /trail        (static; signs in, keeps the session in this tab only)
 //
 // Env:
-//   DATABASE_URL               Postgres connection string (Neon in production)
-//   TRAIL_SCRIBE_TOKEN         author token, at least 32 characters
-//   TRAIL_SCRIBE_DATABASE_URL  optional override of DATABASE_URL
+//   DATABASE_URL                      Postgres connection string
+//   TRAIL_SCRIBE_DATABASE_URL         optional override of DATABASE_URL
+//   TRAIL_SCRIBE_GITHUB_WEBHOOK_SECRET  GitHub webhook secret, 16+ characters
+//                                     (webhook stays off without it)
+//   TRAIL_SCRIBE_GITHUB_REPO          optional owner/name; pushes from any
+//                                     other repository are ignored
+//
+// Make the author account with: node trail-scribe/scripts/create-author.js <username>
 
 const path = require('path');
 const express = require('express');
@@ -25,11 +30,12 @@ function getPool() {
 
 function mountTrailScribe(app, options) {
   const opts = options || {};
-  const getToken = opts.getToken || (() => process.env.TRAIL_SCRIBE_TOKEN || '');
+  const getWebhookSecret = opts.getWebhookSecret || (() => process.env.TRAIL_SCRIBE_GITHUB_WEBHOOK_SECRET || '');
+  const getWebhookRepo = opts.getWebhookRepo || (() => process.env.TRAIL_SCRIBE_GITHUB_REPO || '');
   const db = opts.db || getPool();
 
   if (db) {
-    app.use('/api/trail', createRouter({ db, getToken }));
+    app.use('/api/trail', createRouter({ db, getWebhookSecret, getWebhookRepo }));
   } else {
     app.use('/api/trail', (req, res) => {
       res.status(503).json({ error: 'Trail Scribe is offline: no database configured.' });

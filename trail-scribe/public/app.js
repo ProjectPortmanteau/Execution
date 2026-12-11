@@ -3,23 +3,26 @@
 (function () {
   'use strict';
 
-  var TOKEN_KEY = 'trailScribeToken';
+  var SESSION_KEY = 'trailScribeSession';
   var HOLD_MS = 3000;
-  var token = sessionStorage.getItem(TOKEN_KEY) || '';
+  var token = sessionStorage.getItem(SESSION_KEY) || '';
   var oldest = null;
   var mode = 'trail';
+  var responding = null; // { id, kind: 'challenge' | 'supersede', title }
 
   function $(id) { return document.getElementById(id); }
 
   function api(method, path, body) {
-    var opts = { method: method, headers: { Authorization: 'Bearer ' + token } };
+    var opts = { method: method, headers: {} };
+    if (token) opts.headers.Authorization = 'Bearer ' + token;
     if (body !== undefined) {
       opts.headers['Content-Type'] = 'application/json';
       opts.body = JSON.stringify(body);
     }
     return fetch('/api/trail' + path, opts).then(function (res) {
+      if (res.status === 204) return {};
       return res.json().catch(function () { return {}; }).then(function (data) {
-        if (res.status === 401) lock('That token did not work.');
+        if (res.status === 401 && path !== '/session') lock('Your session ended. Sign in again.');
         if (!res.ok) throw new Error(data.error || ('Request failed (' + res.status + ')'));
         return data;
       });
@@ -28,7 +31,7 @@
 
   function lock(message) {
     token = '';
-    sessionStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(SESSION_KEY);
     $('app').hidden = true;
     $('lock').hidden = false;
     $('lock-error').textContent = message || '';
@@ -45,15 +48,25 @@
     });
   }
 
+  function stateText(bean) {
+    var parts = [bean.state === 'crystallized' ? 'Ruling, locked' : 'Fluid'];
+    if (bean.superseded) parts.push('replaced');
+    if (bean.challengeCount) parts.push(bean.challengeCount + (bean.challengeCount === 1 ? ' challenge' : ' challenges'));
+    return parts.join(' · ');
+  }
+
   function renderBean(bean) {
     var node = $('bean-tpl').content.firstElementChild.cloneNode(true);
     node.dataset.id = bean.id;
-    node.querySelector('.kind').textContent = bean.type + ' / ' + bean.layer;
+    node.querySelector('.kind').textContent = bean.type + ' / ' + bean.layer + (bean.origin === 'git' ? ' / commit' : '');
     node.querySelector('.when').textContent = new Date(bean.createdAt).toLocaleString();
     node.querySelector('.title').textContent = bean.title;
     node.querySelector('.nucleus').textContent = bean.nucleus;
     var tags = (bean.shell && bean.shell.tags) || [];
     node.querySelector('.tags').textContent = tags.length ? '#' + tags.join(' #') : '';
+    node.querySelector('.via').textContent = bean.via ? 'Linked to a match (' + bean.via.relationshipType + ')' : '';
+    node.querySelector('.challenge').addEventListener('click', function () { respond(bean, 'challenge'); });
+    node.querySelector('.supersede').addEventListener('click', function () { respond(bean, 'supersede'); });
     setState(node, bean);
     return node;
   }
@@ -61,13 +74,16 @@
   function setState(node, bean) {
     var crystal = bean.state === 'crystallized';
     node.classList.toggle('crystallized', crystal);
-    node.querySelector('.state').textContent = crystal ? 'Ruling, locked' : 'Fluid';
+    node.classList.toggle('superseded', !!bean.superseded);
+    node.querySelector('.state').textContent = stateText(bean);
     var hold = node.querySelector('.hold');
+    if (!hold) return;
     if (crystal) { hold.remove(); return; }
-    wireHold(hold, bean.id, node);
+    if (!hold.dataset.wired) wireHold(hold, bean.id, node);
   }
 
   function wireHold(button, id, node) {
+    button.dataset.wired = '1';
     var fill = document.createElement('span');
     fill.className = 'fill';
     button.appendChild(fill);
@@ -98,6 +114,20 @@
     });
   }
 
+  function respond(bean, kind) {
+    responding = { id: bean.id, kind: kind };
+    $('responding-text').textContent = (kind === 'challenge' ? 'Challenging: ' : 'Replacing: ') + bean.title;
+    $('responding').hidden = false;
+    $('utterance').focus();
+    window.scrollTo(0, 0);
+  }
+
+  function stopResponding() {
+    responding = null;
+    $('responding').hidden = true;
+    $('responding-text').textContent = '';
+  }
+
   function showBeans(beans, append) {
     var list = $('trail');
     if (!append) list.textContent = '';
@@ -114,8 +144,11 @@
     });
   }
 
-  function unlock() {
-    return api('GET', '/meta').then(function (meta) {
+  function open() {
+    return api('GET', '/session').then(function (s) {
+      $('who').textContent = 'Signed in as ' + s.author.username;
+      return api('GET', '/meta');
+    }).then(function (meta) {
       fillSelect($('type'), meta.types, 'Spark');
       fillSelect($('layer'), meta.layers, 'L1_Vision');
       $('lock').hidden = true;
@@ -126,11 +159,21 @@
 
   $('lock-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    token = $('token').value.trim();
-    $('token').value = '';
-    sessionStorage.setItem(TOKEN_KEY, token);
-    unlock().catch(function (err) { lock(err.message); });
+    var body = { username: $('username').value.trim(), password: $('password').value };
+    $('password').value = '';
+    api('POST', '/session', body).then(function (s) {
+      token = s.token;
+      sessionStorage.setItem(SESSION_KEY, token);
+      $('lock-error').textContent = '';
+      return open();
+    }).catch(function (err) { lock(err.message); });
   });
+
+  $('sign-out').addEventListener('click', function () {
+    api('DELETE', '/session').catch(function () {}).then(function () { lock('Signed out.'); });
+  });
+
+  $('responding-cancel').addEventListener('click', stopResponding);
 
   $('capture-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -140,13 +183,23 @@
     var body = { text: text, type: $('type').value, layer: $('layer').value, tags: tags };
     var title = $('title').value.trim();
     if (title) body.title = title;
+    var path = responding
+      ? '/beans/' + encodeURIComponent(responding.id) + '/' + responding.kind
+      : '/utterances';
     $('capture-status').textContent = 'Saving...';
-    api('POST', '/utterances', body).then(function (bean) {
+    api('POST', path, body).then(function (result) {
+      var bean = result.bean || result;
       $('utterance').value = '';
       $('title').value = '';
       $('tags').value = '';
-      $('capture-status').textContent = 'Captured.';
-      if (mode === 'trail') $('trail').insertBefore(renderBean(bean), $('trail').firstChild);
+      $('capture-status').textContent = responding ? 'Captured and linked.' : 'Captured.';
+      var wasResponding = !!responding;
+      stopResponding();
+      if (mode === 'trail') {
+        if (wasResponding) return loadTrail(false);
+        $('trail').insertBefore(renderBean(bean), $('trail').firstChild);
+      }
+      return null;
     }).catch(function (err) { $('capture-status').textContent = err.message; });
   });
 
@@ -172,5 +225,5 @@
     loadTrail(true).catch(function (err) { alert(err.message); });
   });
 
-  if (token) unlock().catch(function (err) { lock(err.message); });
+  if (token) open().catch(function (err) { lock(err.message); });
 })();

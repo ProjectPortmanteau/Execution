@@ -15,17 +15,22 @@
 
   <section id="lock" class="panel">
     <form id="lock-form">
-      <label for="token">Author token</label>
-      <input id="token" type="password" autocomplete="off" required>
-      <button type="submit">Unlock</button>
-      <p class="hint">Kept in this tab only. Closing the tab locks it again.</p>
+      <label for="username">Username</label>
+      <input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+      <p class="hint">Your session is kept in this tab only and ends after 12 hours.</p>
       <p id="lock-error" class="error" role="alert"></p>
     </form>
   </section>
 
   <main id="app" hidden>
+    <p class="row signed-in"><span id="who"></span><button type="button" id="sign-out">Sign out</button></p>
     <section class="panel">
       <form id="capture-form">
+        <p id="responding" class="responding" hidden><span id="responding-text"></span>
+          <button type="button" id="responding-cancel">Cancel</button></p>
         <label for="utterance">Rambling</label>
         <textarea id="utterance" rows="6" maxlength="20000" required
           placeholder="Say it the way you'd say it. It's saved word for word."></textarea>
@@ -63,7 +68,12 @@
       <h2 class="title"></h2>
       <p class="nucleus"></p>
       <p class="tags"></p>
-      <button type="button" class="hold">Hold 3s to crystallize</button>
+      <p class="via"></p>
+      <div class="row actions">
+        <button type="button" class="hold">Hold 3s to crystallize</button>
+        <button type="button" class="challenge">Challenge</button>
+        <button type="button" class="supersede">Replace</button>
+      </div>
     </li>
   </template>
 

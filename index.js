@@ -9,6 +9,8 @@ const app = express();
 
 // Use raw body parser for webhook signature verification
 app.use('/api/webhooks/github', bodyParser.raw({ type: 'application/json' }));
+// Trail Scribe's webhook checks its signature over the raw body too.
+app.use('/api/trail/webhooks/github', bodyParser.raw({ type: 'application/json', limit: '1mb' }));
 app.use(bodyParser.json());
 
 // Serve static frontend files from public/

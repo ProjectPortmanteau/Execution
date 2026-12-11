@@ -29,3 +29,11 @@ button:hover { background: #0f1c26; }
 .hold .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(181, 140, 255, 0.25); pointer-events: none; }
 .hold.holding .fill { width: 100%; transition: width 3s linear; }
 #more { display: block; margin: 12px auto; }
+.signed-in { color: var(--muted); justify-content: flex-end; }
+.signed-in button { padding: 4px 10px; }
+.responding { display: flex; gap: 8px; align-items: center; color: var(--crystal); margin: 0 0 8px; }
+.bean.superseded { opacity: 0.65; }
+.via { color: var(--muted); font-size: 13px; margin: 0; }
+.via:empty { display: none; }
+.actions { margin-top: 4px; }
+#lock-form input { display: block; width: 100%; margin-bottom: 10px; }
