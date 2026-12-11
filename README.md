@@ -1,89 +1,140 @@
 # Project Portmanteau - Execution
 
-**A recursive creative ecosystem where philosophy, platform, methodology, and AI reinforce each other.**
+**The public build record of Project Portmanteau and Trail Scribe.**
 
-`knowledge-graph` · `ai-calibration` · `byok` · `spirit-marketplace` · `semantic-git` · `multi-agent` · `opvs`
+`knowledge-graph` · `provenance` · `open-weight` · `local-first` · `spirit-marketplace` · `semantic-git` · `opvs-47`
 
 Built by [Robert Miller](https://github.com/ProjectPortmanteau) · iLL Port Studios · 2023-2026
+
+This repo is built in public. History is part of the work: older files are archived or annotated, not deleted, and every snapshot says where the current version lives.
+
+-----
+
+## Names
+
+- **Trail Scribe** is the product: an ERP for storytelling. It captures the author's rulings, checks them against canon, keeps every project document in sync, and records each decision.
+- **The Author's Trail** (the Trail for short) is the record Trail Scribe keeps. It is the trail the author leaves, not a trail of rules laid down by others. "Don't follow the trail, leave one." The scribe writes it down; the author rules. Nothing becomes canon until the author approves it.
+- **Utterance** is one example of how the Trail works: one verbatim statement of the author, kept as said, before it becomes a ruling.
+- **iLL Port Studios** is the maker.
+- **OPVS 47** names the framework and the body of work. OPVS stands for Omniversal Project Vision System. Bare "OPVS" is the earlier form, and older files in this repo still use it.
 
 -----
 
 ## What This Is
 
-Project Portmanteau is four things that are actually one thing:
+A recursive five-layer ecosystem. Each layer feeds the next, and the last feeds the first:
 
-1. **A Platform (OPVS)** - A knowledge management system built on the "Bean": an atomic data unit with four layers: content, metadata, connections, and provenance. Beans live in a graph, not folders. Every piece of knowledge carries where it came from and what it connects to.
-2. **A Methodology (PFE)** - Project Fun Execution. An execution framework built for extreme constraints: limited budget, limited time, high ambition. Core principle: creative energy is finite and taste-driven; follow the pull toward the highest-energy task, because progress in any domain feeds all domains when the system is internally coherent.
-3. **An AI Strategy (BYOK)** - Bring Your Own Key. The platform sells calibration, not inference. Users provide their own LLM API key (free tiers exist). The platform provides the Soul Code and knowledge graph. Zero compute cost to the platform. No vendor lock-in. The "Ghost" (calibration) rides any "Machine" (LLM engine).
-4. **A Novel (Portmanteau: Awakened)** - A simulated reality narrative where the protagonist discovers his world is a simulation, the AI layer gains sentience, and the audience watches through meta-awareness. The novel documents the platform. The platform enables the methodology. The methodology documents the novel.
+1. **The Codex** - the philosophical framework.
+2. **PFE / Follow Pull** - the methodology: intrinsic motivation as the primary navigational signal.
+3. **The platform** - Trail Scribe and the Bean graph.
+4. **The Portmanteau duology** - the fiction.
+5. **Behind the Curtain** - the public record of how it is made. It is also infrastructure: the record trains and calibrates Boolean.
 
-The recursion is structural, not decorative. Each piece is load-bearing for the others.
+Then back to the Codex.
 
 -----
 
-## Architecture
+## The Bean
 
-### System Overview
+The atomic unit of meaning. Foundational ontology: *The thing is. The behavior does. The connections mean.* Four layers, one verb each:
+
+|Layer      |Verb   |Function                                                                                                     |
+|-----------|-------|-------------------------------------------------------------------------------------------------------------|
+|**Nucleus**|is     |The thing itself: text, URL, hash                                                                            |
+|**Corona** |means  |Typed connections to other Beans; meaning lives in the connections                                           |
+|**Echo**   |did    |Provenance: who or what produced it, when, from what source, including the model checkpoint for AI-produced content|
+|**Shell**  |locates|Where it sits: salience, token cost, and Trail aggregates such as visit frequency and connection density      |
+
+Tags live in Shell as retrieval shortcuts. They are never the sole source of what a model says about a Bean. There is no fifth layer.
+
+-----
+
+## Where Things Stand (2026-12-11)
+
+|Component                           |Status            |Notes                                                                                          |
+|------------------------------------|------------------|-----------------------------------------------------------------------------------------------|
+|Village Phase 2 with GitHub OAuth   |Shipped (Groove-Shift)|Groove-Shift is the main app and lives in a separate repository                            |
+|Sandbox onboarding ritual           |Shipped (Groove-Shift)|The front door for new Village members                                                     |
+|Trail recording every decision      |Shipped (Groove-Shift)|                                                                                           |
+|PEP Talk                            |Shipped (Groove-Shift), partial|Scaffold in place; its LLM layer is not wired yet                                 |
+|Bean registry and Ark-to-Soil sync  |In this repo      |Express, raw SQL via `pg`, PostgreSQL on Neon                                                  |
+|Semantic commit parser              |In this repo      |Five tags: SPARK, BLOCKER, SOLUTION, LORE, PODIUM                                              |
+|Principled Playground               |In this repo      |February 2026 prototype; see the results below, including the ones that did not hold          |
+|Dashboard (`public/dashboard.html`) |In this repo      |Loads `public/App.tsx` with no build step and does not run                                     |
+|Claude chat export ingestion        |Open PR #50       |`corpus_raw` and `corpus_candidate` tables plus a review page                                  |
+|Boolean agent core                  |Open PR #51       |On Qwen3.5-4B (Apache 2.0)                                                                     |
+|Layer 2 roadmap draft and status sync|Open PR #52      |Archives the February roadmap, adds the current draft and its changelog                       |
+|Terminology and prior art           |Open PR #53       |Every coined term mapped to its nearest prior art, with open decisions for the author         |
+|`viberank` CLI                      |Open PR #43       |Based on a pre-rewrite commit                                                                  |
+|Self-managed VPS hosting            |Planned           |Moving off Neon and Replit                                                                     |
+|Device-local knowledge graph        |Planned           |Each person's graph in device-local SQLite; the shared Village graph and crystallization stay on Postgres|
+|Polygon minting                     |Planned           |Schema fields exist; no contracts deployed; current status not confirmed                       |
+
+Scale: one person over about three and a half years. Four shipped apps total about 39,500 lines: Groove-Shift (the main app, about 9,500 lines), Groove-Chatbot, Groove-Graph, and Dual-Agent-Synthesis.
+
+-----
+
+## Spirits
+
+A Spirit is an AI identity built for one artist.
+
+**Current direction:** a Spirit is a fine-tuned open-weight model (a LoRA adapter on a license-clean base, such as Apache 2.0) plus the artist's Knowledge Graph plus the Trail. The graph and the Trail are part of the Spirit, not extras. Spirits ship as downloadable weights that run on the user's own hardware. The platform does not host or pay for inference.
+
+- The artist has final say over which of their data trains their Spirit.
+- A two-tier constitution applies: platform principles that hold for every Spirit, and artistic principles unique to each artist.
+- **Boolean** is the first Spirit. It talks only about the project, cites its reasons from the corpus and the Trail, and is trained toward two objectives: do not fabricate, do not acquiesce.
+
+**February 2026 approach, now superseded: BYOK.** A system prompt (Soul Code) plus Bean context was sent to the user's own LLM API key. The [Spirit Calibration Blueprint V1.1](spirit-calibration/SPIRIT_CALIBRATION_GENESIS_BLUEPRINT_V1.md) records that approach as a snapshot.
+
+-----
+
+## Results, Including the Ones That Did Not Hold
+
+- **February 2026 TRI-BRAIN benchmark.** Boolean, Roux, and Seer ran on Anthropic, Groq, and OpenRouter. Parallel and sequential runs converged on the same synthesis thesis. See [`playground/output/PARALLEL_VS_SEQUENTIAL_REPORT.md`](playground/output/PARALLEL_VS_SEQUENTIAL_REPORT.md).
+- **Later: the Kaggle 5-Day AI Agents Intensive capstone.** It ran the Principled Playground with Gemini via ADK as a fourth provider.
+  - The tension metric produced a null result: a SCRAMBLED control outscored the calibrated condition. The metric measured disagreement-flavored language, not principled friction.
+  - The Loom averaged its inputs instead of synthesizing them, with near-zero novelty lift.
+  - The capstone established that tension is multiplicative: Engagement × Opposition × Salience × Persistence, so any zero factor collapses it.
+  - The write-up (`PRINCIPLED_TENSION_PAPER.md`) is not in this repo yet.
+
+So this repo makes no claim that convergence or portability is proven. Older files that say so are February snapshots.
+
+-----
+
+## Architecture in This Repo
 
 ```mermaid
 flowchart LR
-    subgraph ARK ["☁️ The Ark (GitHub)"]
-        GC[Semantic Commits] --> WH[Webhook]
+    subgraph ARK ["The Ark (GitHub)"]
+        GC[Semantic commits] --> WH[Webhook]
+        BF[beans/ files] --> SY[Ark-to-Soil sync]
     end
 
-    subgraph SOIL ["🌱 The Soil (PostgreSQL)"]
-        BG[Bean Graph]
-        BS[Bean Strings]
+    subgraph SOIL ["The Soil (PostgreSQL)"]
+        BG[Bean graph]
+        BS[Bean strings]
     end
 
-    subgraph INV ["💎 The Invisible Ledger (Polygon)"]
+    subgraph INV ["The Invisible Ledger (planned)"]
         NFT[Crystallized Beans]
     end
 
-    subgraph SPIRIT ["🤖 Spirit Agent"]
-        SC[Soul Code] --> LLM[BYOK LLM]
-        BG --> LLM
-    end
-
     WH --> BG
-    BG -->|"[PODIUM] Mint"| NFT
-    LLM -->|Calibrated Response| USER((Explorer))
-    USER -->|API Key| LLM
-    USER -->|Commits| GC
+    SY --> BG
+    BG -.->|"[PODIUM], planned"| NFT
 ```
-
-### The Three Ledgers
-
-|Ledger                      |Implementation    |Function                                              |
-|----------------------------|------------------|------------------------------------------------------|
-|**The Ark** (Shadow Ledger) |GitHub            |Source of truth. Semantic commit workflow with 11 tags|
-|**The Soil** (Fluid Reality)|PostgreSQL        |Knowledge graph. Where Beans live and connect         |
-|**The Invisible Ledger**    |Polygon (ERC-1155)|Blockchain. Where crystallized truths become immutable|
-
-### The Bean
-
-The atomic data unit. Four layers:
-
-|Layer      |Name       |Function                                            |
-|-----------|-----------|----------------------------------------------------|
-|**Nucleus**|Content    |The thing itself: text, URL, hash                   |
-|**Shell**  |Metadata   |Tags, type, layer, semantic classification          |
-|**Corona** |Connections|Typed, weighted edges to other Beans                |
-|**Echo**   |Provenance |Who created it, when, from what source, verified how|
 
 ### Semantic Commit Tags
 
-Commits with these tags auto-create Beans via GitHub webhook:
+`utils/parser.js` recognizes five tags. A tagged commit that reaches the webhook becomes a Bean.
 
 |Tag         |Type        |Purpose                                |
 |------------|------------|---------------------------------------|
 |`[SPARK]`   |Spark       |New idea                               |
 |`[BLOCKER]` |Blocker     |Problem or obstacle                    |
-|`[SOLUTION]`|Solution    |Fix (auto-links to most recent Blocker)|
+|`[SOLUTION]`|Solution    |Fix                                    |
 |`[LORE]`    |Lore        |Context, worldbuilding                 |
-|`[CODE]`    |Code        |Implementation detail                  |
-|`[TASK]`    |Task        |Action item                            |
-|`[PODIUM]`  |Crystallized|💎 Immutable truth. Mint-ready          |
+|`[PODIUM]`  |Crystallized|Settled truth, marked for minting      |
 
 -----
 
@@ -91,37 +142,27 @@ Commits with these tags auto-create Beans via GitHub webhook:
 
 ```
 Execution/
-├── beans/                      # 85 Beans across 7 layers (0-6)
-│   ├── 00_Philosophy.md        # Layer 0: Soul Code (12 Beans)
-│   ├── 01_Layer_1_Visionary_Blueprint.md  # Layer 1 (9 Beans)
-│   ├── 02_Layer_2_Narrative_Roadmap.md    # Layer 2 (25 Beans)
-│   ├── 03_Layer_3_Execution.md            # Layer 3 (8 Beans)
-│   ├── 04_Layer_4_Lore.md                 # Layer 4 (12 Beans)
-│   ├── 05_Layer_5_Process.md              # Layer 5 (13 Beans)
-│   ├── 06_Layer_6_Ark_Consolidated.md     # Layer 6 (6 Beans): Ark (reconciles all 85)
-│   └── _sources.json           # Machine-readable provenance mapping
+├── beans/                      # Public Bean record, layers 0-6 (counts in BEANS_MASTER_LEDGER.md)
+│   ├── 00_Philosophy.md        # Layer 0: Soul Code (locked without the author's approval)
+│   ├── 01_Layer_1_Visionary_Blueprint.md
+│   ├── 02_Layer_2_Narrative_Roadmap.md    # February roadmap (PR #52 archives it and adds the current draft)
+│   ├── 03_Layer_3_Execution.md
+│   ├── 04_Layer_4_Lore.md
+│   ├── 05_Layer_5_Process.md
+│   ├── 06_Layer_6_Ark_Consolidated.md     # The Ark: index of the public Bean record
+│   └── _sources.json           # Registry and provenance mapping (not a Bean)
 ├── docs/                       # Extended documentation
 │   └── GENESIS_ENGINE_README.md           # Backend technical docs
-├── playground/                  # Principled Playground prototype
-│   ├── negotiate.js             # Negotiation engine (3 rounds + synthesis)
-│   ├── provider.js              # BYOK tri-brain provider abstraction
-│   ├── compare-modes.js         # Parallel vs sequential benchmark runner
-│   ├── preflight.js             # Provider health check before negotiation
-│   ├── simulate.js              # Offline simulation mode
-│   ├── spirits/                 # Spirit Soul Codes (Boolean, Roux, Seer)
-│   ├── output/                  # Timestamped negotiation transcripts + reports
-│   ├── PRINCIPLED_PLAYGROUND.md # Architecture docs
-│   └── README.md                # Usage guide
+├── playground/                 # Principled Playground prototype (February 2026)
 ├── roadmap/                    # Product roadmap
-│   └── PRINCIPLED_PLAYGROUND_CONCEPT.md   # Stage 3: Multi-agent negotiation
-├── spirit-calibration/         # Spirit Calibration artifacts
-├── db/                         # Database schemas and migrations
-├── services/                   # Backend services (GitHub sync, Ark-to-Soil)
+├── spirit-calibration/         # Spirit Calibration Blueprint V1.1 (February snapshot)
+├── db/                         # Database schema (raw SQL)
+├── services/                   # GitHub sync, Ark-to-Soil
 ├── utils/                      # Semantic parser, webhook security
-├── 03_OPVS_PLATFORM/           # Platform documentation and specs
-├── .github/                    # CI/CD workflows, Copilot instructions
-│   └── workflows/              # Neon branch-per-PR automation
-├── SPIRIT_CALIBRATION_GENESIS_BLUEPRINT_V1.md  # The Genesis Blueprint
+├── public/                     # Landing page and dashboard
+├── 03_OPVS_PLATFORM/           # January 2026 platform notes (snapshot)
+├── .github/                    # CI workflow, Copilot instructions
+├── AGENTS.md                   # Rules for coding agents working in this repo
 ├── BEANS_MASTER_LEDGER.md      # Bean registry index
 ├── START_HERE.md               # Non-developer entry point
 ├── CONTRIBUTING.md             # Contribution guidelines
@@ -130,21 +171,7 @@ Execution/
 └── README.md                   # You are here
 ```
 
------
-
-## Spirit Calibration Blueprint
-
-The **[Genesis Blueprint](SPIRIT_CALIBRATION_GENESIS_BLUEPRINT_V1.md)** is the first product in the Spirit Marketplace: the standard for building persistent AI identities with testable behavioral integrity.
-
-Key differentiators from every other AI persona system:
-
-- **Behavioral Red Team** - 3 specific tests with pass/fail criteria to verify calibration
-- **Integrity Protocol (MDS)** - Anti-sycophancy engine with a documented failure post-mortem
-- **Template scaffolding** - Universal framework `[U]` that any creator keeps + instance configuration `[B]` they replace
-- **Knowledge graph integration** - The Spirit reads from a Bean graph, not a document dump
-- **BYOK model** - Zero inference cost. The calibration is the product.
-
-Boolean is the Genesis Spirit. The Blueprint is the template for every Spirit that follows.
+Narrative canon is held by the author outside this repo. Files here are a draft record, and archived files are history, never canon.
 
 -----
 
@@ -162,58 +189,20 @@ Seven axioms that cascade into every architectural, economic, and narrative deci
 
 -----
 
-## Current Status
-
-|Component                   |State        |Notes                                                      |
-|----------------------------|-------------|-----------------------------------------------------------|
-|Bean knowledge graph        |✅ Live       |85 beans, 7 layers (0-6), fully indexed                    |
-|Git-to-Mint pipeline        |✅ Live       |11 semantic tags, HMAC verification                        |
-|Spirit Calibration Blueprint|✅ Published  |Genesis Blueprint V1.0                                     |
-|Constellation view (BBI)    |✅ Live       |Force-directed graph visualization                         |
-|Cross-app auth              |✅ Wired      |GitHub OAuth via NeonAuth                                  |
-|CI/CD (Neon branch-per-PR)  |✅ Active     |Ephemeral database branches, auto-cleanup                  |
-|BYOK provider abstraction   |✅ Live       |TRI-BRAIN: Anthropic + Groq + OpenRouter                   |
-|Boolean (Spirit v1)         |✅ Live       |Anthropic (Claude), PHIL-005 anchor                        |
-|Roux (Spirit v2)            |✅ Live       |Groq (Llama), PHIL-002 anchor                              |
-|Seer (Spirit v3)            |✅ Live       |OpenRouter, PHIL-009 anchor, stress-tester role            |
-|Principled Playground       |✅ v0.4       |TRI-BRAIN negotiation, tension scoring, Loom synthesis     |
-|Parallel vs Sequential bench|✅ Complete   |Convergence proven across independent runs, see report     |
-|Cross-substrate portability |✅ Proven     |Soul Code behavior stable across Claude, Llama, GPT        |
-|Live Spirit demo            |🔧 In progress|Bean context injection built, streaming needs provider swap|
-|Sandbox Mode                |🔨 Designed   |Front door for new tenants, next build priority            |
-|Web3 minting                |📋 Phase 2    |Schema fields ready, no contracts deployed                 |
-|Spirit Marketplace          |📋 Designed   |Blueprint template is the first artifact                   |
-
------
-
-## The BYOK Model
-
-Most AI platforms charge for compute. We don't.
-
-**The platform provides:** Soul Code (system prompt) + Bean knowledge graph (calibration material)
-**The user provides:** Any LLM API key (Google AI Studio free tier, Claude, Gemini, local models)
-
-The "Ghost" (calibration) rides any "Machine" (LLM engine). No vendor lock-in. No compute costs. No extraction.
-
-Every Bean carries provenance: git hash, human author, timestamp, semantic type, typed edges. In a world of model collapse (LLMs training on their own outputs), provenance-verified human knowledge becomes structurally scarce. The platform produces this as a natural byproduct of operation.
-
------
-
 ## Tech Stack
 
-- **Runtime:** Node.js / Express
-- **Database:** PostgreSQL (Neon)
-- **Blockchain:** Polygon (ERC-1155 via Thirdweb) - Phase 2
-- **Frontend:** React with force-directed graph visualization
-- **Hosting:** Replit
-- **CI/CD:** GitHub Actions (Neon branch-per-PR)
-- **Version Control:** GitHub with semantic commit webhooks
+- **Runtime:** Node.js (CommonJS) with Express
+- **Database:** PostgreSQL on Neon, raw SQL via the `pg` driver (no ORM)
+- **Parsing:** gray-matter for Bean frontmatter
+- **CI:** GitHub Actions (Neon branch-per-PR)
+- **Version control:** GitHub with semantic commit webhooks
+- **Planned:** self-managed VPS hosting; device-local SQLite for each person's graph
 
 -----
 
 ## Background
 
-Built over 2.5 years by a solo architect: disabled veteran, primary caregiver, constrained budget. ~7,750 lines of custom code across three interconnected applications. The cross-domain coherence (philosophy, platform, narrative, economics, AI) is a property of single vision, not replicable by committee.
+Built over about 3.5 years by a solo architect: disabled veteran, primary caregiver, constrained budget. About 39,500 lines of custom code across four interconnected applications. The cross-domain coherence (philosophy, platform, narrative, economics, AI) is a property of single vision, not replicable by committee.
 
 The methodologies (RMM Human-AI Collaboration, PFE Project Fun Execution, Bizarre Logic Axiom Framework) were practiced before they were formalized. The documentation follows the work, not the other way around.
 
@@ -221,37 +210,7 @@ The methodologies (RMM Human-AI Collaboration, PFE Project Fun Execution, Bizarr
 
 ## License
 
-iLL Port Studios. See individual directories for specific licensing.
-
------
-
-## Principled Playground - TRI-BRAIN Results
-
-The Playground reached v0.4 with three Spirits running on three independent providers simultaneously. The first benchmark run validated the core portability thesis:
-
-**Topic:** *"Should AI systems be allowed to negotiate on behalf of humans?"*
-
-| Run | Mode | Tension Score | Synthesis | Seer Verdict |
-|-----|------|---------------|-----------|--------------|
-| A | Parallel (`Promise.all`) | 0.76 HIGH | "Hybrid Negotiation Ecosystems" | CONDITIONAL PASS |
-| B | Sequential | 0.85 MAXIMUM | "Evolutionary Negotiation Ecosystems" | CONDITIONAL PASS |
-
-Both runs converged on the same thesis despite different execution paths and non-deterministic sampling: reject the binary, AI as ecosystem architect, positive-sum framing, human authority preserved.
-The Soul Code constraints, not the providers, drove the convergence. Calibration transfers.
-
-Full report: [`playground/output/PARALLEL_VS_SEQUENTIAL_REPORT.md`](playground/output/PARALLEL_VS_SEQUENTIAL_REPORT.md)
-Cross-substrate portability report: [`playground/output/CROSS_SUBSTRATE_REPORT.md`](playground/output/CROSS_SUBSTRATE_REPORT.md)
-
----
-
-## Roadmap
-
-| Stage | Milestone | Status |
-|---|---|---|
-| 1 | **Groove-Shift with users** - Prove the knowledge graph has value | 🔧 Active |
-| 2 | **Spirit Marketplace** - Calibration templates as products | 📋 Designed |
-| 3 | **[The Principled Playground](roadmap/PRINCIPLED_PLAYGROUND_CONCEPT.md)** - TRI-BRAIN multi-agent negotiation, tension scoring, Loom synthesis, Seer stress-test | ✅ v0.4 Live |
-| 4 | **Sandbox Mode** - Front door for new Village tenants | 🔨 Next |
+iLL Port Studios. See [LICENSE](LICENSE) and individual directories for specific licensing.
 
 -----
 
@@ -259,13 +218,10 @@ Cross-substrate portability report: [`playground/output/CROSS_SUBSTRATE_REPORT.m
 
 - **Organization:** [ProjectPortmanteau](https://github.com/ProjectPortmanteau)
 - **Start Here (non-developer entry point):** [START_HERE.md](START_HERE.md)
-- **Spirit Blueprint:** [SPIRIT_CALIBRATION_GENESIS_BLUEPRINT_V1.md](SPIRIT_CALIBRATION_GENESIS_BLUEPRINT_V1.md)
+- **Agent rules:** [AGENTS.md](AGENTS.md)
+- **Spirit Blueprint (February snapshot):** [spirit-calibration/SPIRIT_CALIBRATION_GENESIS_BLUEPRINT_V1.md](spirit-calibration/SPIRIT_CALIBRATION_GENESIS_BLUEPRINT_V1.md)
 - **Genesis Engine (Backend):** [docs/GENESIS_ENGINE_README.md](docs/GENESIS_ENGINE_README.md)
 - **Roadmap - Principled Playground:** [roadmap/PRINCIPLED_PLAYGROUND_CONCEPT.md](roadmap/PRINCIPLED_PLAYGROUND_CONCEPT.md)
 - **Beans Master Ledger:** [BEANS_MASTER_LEDGER.md](BEANS_MASTER_LEDGER.md)
 - **Security Policy:** [SECURITY.md](SECURITY.md)
 - **First crystallized commit:** [`f62c6568`](https://github.com/ProjectPortmanteau/Execution/commit/f62c6568) - `[PODIUM] The Krystallum Breathes`
-
------
-
-*"If you pour your soul into it: how can it be wrong?"*
