@@ -12,11 +12,14 @@ The repository serves as a version-controlled knowledge base using a structured 
 
 - **Primary Format**: Markdown documentation with YAML frontmatter
 - **Version Control**: Git/GitHub
-- **Backend**: Node.js/Express
-- **Database**: PostgreSQL (Neon), with Drizzle ORM
-- **Auth**: GitHub OAuth via NeonAuth
+- **Backend**: Node.js (CommonJS) with Express
+- **Database**: PostgreSQL (Neon), raw SQL via the `pg` driver. There is no ORM, no TypeScript build, and no bundler.
+- **Frontend**: `public/dashboard.html` loads `public/App.tsx` with no build step and does not run
+- **Auth**: GitHub OAuth via NeonAuth (the callback route in `index.js` is a stub)
 - **CI/CD**: GitHub Actions (Neon branch-per-PR workflow)
-- **Structure**: Layer-based modular system ("Beans") 85 Beans across 7 layers
+- **Structure**: Layer-based modular system ("Beans") across 7 layers. Current counts are in `BEANS_MASTER_LEDGER.md`; do not hard-code a count elsewhere.
+
+Read `AGENTS.md` at the repo root as well. It holds the rules every coding agent follows here.
 
 ### Directory Structure
 
@@ -140,10 +143,20 @@ Our proprietary "Operating System for Soulful Creation." Prioritizes:
 - Authentic alignment ("Soul Check")
 
 ### OPVS (Omniversal Project Vision System)
-The technological "Loom" designed to support PFE and host the IP, pioneering the "AI Spirit Marketplace."
+The technological "Loom" designed to support PFE and host the IP, pioneering the "AI Spirit Marketplace." Since 2026-10-06 the framework and body of work are named **OPVS 47**; bare "OPVS" is the earlier form.
 
 ### The Coherence Engine
 The recursive relationship: Philosophy → IP → PFE → OPVS → back to Philosophy. All changes should strengthen this coherence, never break it.
+
+## Canon, Status, and Naming
+
+- **Canon:** narrative canon is held by the author outside this repo. The in-repo roadmap is a draft. Archived files are history and never canon.
+- **Status vocabulary:** `draft`, `verified`, `archived` in frontmatter map to Soil statuses `draft`, `active`, `archived`.
+- **Product naming:** Trail Scribe is the product (an ERP for storytelling). The Author's Trail (the Trail) is the record it keeps. iLL Port Studios is the maker. OPVS 47 names the framework and body of work. Do not lead the product name with OPVS. Utterance (one verbatim statement of the author before it becomes a ruling) is the only feature name to use publicly.
+- **Bean layers:** Nucleus is, Corona means, Echo did, Shell locates. Tags live in Shell as retrieval shortcuts and are never the sole source of what a model says about a Bean.
+- **Spirits:** BYOK was the February 2026 approach. The current direction is an open-weight model (LoRA adapter on a license-clean base) plus the artist's Knowledge Graph plus the Trail, run on the user's own hardware.
+- **Claims:** verify every claim against code in this repo before writing it. Never label anything Live, Proven, Online, or Complete unless code here shows it working. The phrase "calibration, not fine-tuning" is held for the author's ruling; do not use it as a current claim.
+- **Style:** no em-dashes, no trademark symbols.
 
 ## Validation & Testing
 
