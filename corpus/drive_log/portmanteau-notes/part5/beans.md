@@ -2,7 +2,7 @@
 
 Source: Google Doc `14S4hebL9pvp36up3oe7XKWMz6_I75lv-x6VlLNIbDA8`. No human turns. Robert's words appear only where the assistant quotes them ('User Request:' lines or quoted openers), so every Bean was curated by hand. Block order in the doc is not chronological.
 
-**61 candidates:** 14 [C] (Robert stated or ratified), 17 [?] (can't tell from this doc), 30 [P] (assistant proposed, not ratified). All are `review_status: pending`; nothing here is canon until you accept it.
+**61 candidates:** 14 [C] (Robert stated or ratified), 17 [?] (can't tell from this doc), 30 [P] (assistant proposed, not ratified). All are `review_status: pending`; nothing here is canon until it is accepted. Candidate ids match the archive copy.
 
 ## Principles (8)
 

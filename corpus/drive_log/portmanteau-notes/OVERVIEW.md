@@ -23,8 +23,6 @@ Mentions per part (case-insensitive):
 | Sandbox | 0 | 7 | 18 |
 | BBI | 0 | 61 | 16 |
 | Idea Density | 22 | 11 | 1 |
-| Google | 60 | 20 | 3 |
-| Robert Miller Studio | 8 | 4 | 0 |
 | World Bible | 0 | 13 | 0 |
 | Stump | 0 | 0 | 34 |
 | better substitute | 0 | 0 | 61 |

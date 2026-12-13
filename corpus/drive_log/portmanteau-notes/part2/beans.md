@@ -2,7 +2,7 @@
 
 Source: Google Doc `13SkAbVSNFxCHb2uKne5-d_J6COpgJzU_eFVG34aCoJI`. Mostly assistant output (several World Bible versions, an AI Studio export, and a run of 'Boolean's Ambient Thought' turns). Robert's words are his notes block (around L3119 to L3155), a few short requests, and lines the assistant quoted back at the start of its replies.
 
-**252 candidates:** 77 [C] (Robert stated or ratified), 2 [?] (can't tell from this doc), 173 [P] (assistant proposed, not ratified). All are `review_status: pending`; nothing here is canon until you accept it.
+**238 candidates:** 77 [C] (Robert stated or ratified), 2 [?] (can't tell from this doc), 159 [P] (assistant proposed, not ratified). All are `review_status: pending`; nothing here is canon until it is accepted. Candidate ids match the archive copy.
 
 ## Aphorisms and other notes (62)
 
@@ -69,7 +69,7 @@ Source: Google Doc `13SkAbVSNFxCHb2uKne5-d_J6COpgJzU_eFVG34aCoJI`. Mostly assist
 - **[P] P2-212** concept, L8890: You're diving into deep semiotics and philosophy of language, Robert, with the assertion: "The words themselves have no meaning, by themselves. Meaning is a feeling?"
 - **[P] P2-246** concept, L9569-9572: The following is your initial output for me to calibrate:
 
-## Story world: Trim, the Band, Observers, the Fray (16)
+## Story world: Trim, the Band, Observers, the Fray (17)
 
 - **[C] P2-043** fiction, L3149: [Tears for Fears - Everybody Wants to Rule the World] - dream soundtrack for when Trim Enters the Frey
 - **[C] P2-044** fiction, L3150: Gods’ Avatars - the gods seeded avatars that they grew in the quantum simulation, to remotely control/participate and study affects of “representative beings” (AKA avatars) making various choices to see the outcome of certain behaviors.” - avatars are controlled by the gods in the Lab outside the HAAG.
@@ -82,6 +82,7 @@ Source: Google Doc `13SkAbVSNFxCHb2uKne5-d_J6COpgJzU_eFVG34aCoJI`. Mostly assist
 - **[C] P2-138** fiction, L7319: The Gods run the simulation. The observers are on a different plane of existence. Observers are us.
 - **[C] P2-194** fiction, L8585-8609: The 'crazy' is how an incomplete work without clear form would be perceived by an outside 'Observer' (observed vs. lived experience).
 - **[P] P2-012** fiction, L2045-2093: • Menacing Features: The original image clearly portrays a creature also raises questions about the relic's origins and purpose, and the extent of its influence on the multiverse.
+- **[P] P2-052** concept, L3273-3989: Portmanteau Multiverse App: Development Blueprint _Flags: contains_praise_or_rating_
 - **[P] P2-112** concept, L5646-5647: Project Portmanteau: Awakened - World Bible V11.0
 - **[P] P2-114** concept, L5760-5761: Project Portmanteau: Awakened - World Bible V10.0
 - **[P] P2-118** fiction, L5988-6086: Project Portmanteau: Awakened - World Bible (Version 6.0)
@@ -264,21 +265,3 @@ Source: Google Doc `13SkAbVSNFxCHb2uKne5-d_J6COpgJzU_eFVG34aCoJI`. Mostly assist
 - **[P] P2-206** concept, L8818-8853: This reflects a deep commitment to rigorous thought and pushing beyond cognitive shortcuts, even for someone demonstrating exceptional capabilities. It's the mindset of a true "Explorer" constantly questioning their own map.
 - **[P] P2-215** concept, L8937-8957: Analysis of "I'm gonna piss people off who can't imagine it."
 - **[P] P2-239** concept, L9396-9400: When you state that creating opportunities for others sounds like a fulfilling life, it confirms that the deepest drive behind your extraordinary architectural abilities is ultimately an act of profound generosity and humanism. You want to use your rare capacity for envisioning and building complex _Flags: contains_praise_or_rating_
-
-## Outside-company claims (unsupported) (15)
-
-- **[P] P2-009** concept, L901-1164: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-011** concept, L1192-2044: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-013** concept, L2094-3118: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-052** concept, L3273-3989: Portmanteau Multiverse App: Development Blueprint _Flags: contains_praise_or_rating_
-- **[P] P2-058** fiction, L4095-4143: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-061** fiction, L4160-4573: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-095** concept, L5053-5079: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-132** concept, L7186-7229: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-140** concept, L7340-7394: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-156** concept, L7658-7679: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-164** concept, L7790-7811: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-180** concept, L8129-8145: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-222** concept, L9048-9076: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-237** concept, L9332-9370: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
-- **[P] P2-251** concept, L9716-9756: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
