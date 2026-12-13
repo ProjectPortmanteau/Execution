@@ -70,7 +70,7 @@ Tags live in Shell as retrieval shortcuts. They are never the sole source of wha
 |Device-local knowledge graph        |Planned           |Each person's graph in device-local SQLite; the shared Village graph and crystallization stay on Postgres|
 |Polygon minting                     |Planned           |Schema fields exist; no contracts deployed; current status not confirmed                       |
 
-Scale: one person over about three and a half years. Four shipped apps total about 39,500 lines: Groove-Shift (the main app, about 9,500 lines), Groove-Chatbot, Groove-Graph, and Dual-Agent-Synthesis.
+Scale: one person. Four shipped apps: Groove-Shift (the main app), Groove-Chatbot, Groove-Graph, and Dual-Agent-Synthesis.
 
 -----
 
@@ -202,7 +202,7 @@ Seven axioms that cascade into every architectural, economic, and narrative deci
 
 ## Background
 
-Built over about 3.5 years by a solo architect: disabled veteran, primary caregiver, constrained budget. About 39,500 lines of custom code across four interconnected applications. The cross-domain coherence (philosophy, platform, narrative, economics, AI) is a property of single vision, not replicable by committee.
+Built by a solo architect: disabled veteran, primary caregiver, constrained budget. Four interconnected applications. The cross-domain coherence (philosophy, platform, narrative, economics, AI) is a property of single vision, not replicable by committee.
 
 The methodologies (RMM Human-AI Collaboration, PFE Project Fun Execution, Bizarre Logic Axiom Framework) were practiced before they were formalized. The documentation follows the work, not the other way around.
 
