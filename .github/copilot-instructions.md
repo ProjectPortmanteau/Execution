@@ -40,7 +40,7 @@ Read `AGENTS.md` at the repo root as well. It holds the rules every coding agent
 ├── services/ # Backend services (githubSync.js)
 ├── utils/ # Shared utilities (parser.js, webhookSecurity.js)
 ├── .github/workflows/ # CI/CD (neon_workflow.yml)
-├── LICENSE # All rights reserved iLL Port Studios
+├── LICENSE # GNU AGPL v3.0 (AGPL-3.0-only)
 ├── SECURITY.md # Security policy
 ├── README.md # Main repository overview
 ├── BEANS_MASTER_LEDGER.md # Index of all Beans

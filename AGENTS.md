@@ -71,4 +71,4 @@ Do not decide these, and do not write docs that present them as decided:
 - Whether "calibration, not fine-tuning" survives as a phrase.
 - The open terminology decisions listed in PR #53.
 - Any change to Layer 0, and any narrative canon question.
-- The code license. `LICENSE` currently reserves all rights; do not change it.
+- The code license. `LICENSE` is AGPL-3.0-only; do not change it.

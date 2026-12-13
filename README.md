@@ -210,7 +210,7 @@ The methodologies (RMM Human-AI Collaboration, PFE Project Fun Execution, Bizarr
 
 ## License
 
-iLL Port Studios. See [LICENSE](LICENSE) and individual directories for specific licensing.
+Copyright iLL Port Studios. The code in this repository is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only); see [LICENSE](LICENSE). Individual directories may note their own licensing.
 
 -----
 

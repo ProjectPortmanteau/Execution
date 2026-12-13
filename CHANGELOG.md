@@ -8,6 +8,7 @@
 - Spirit Calibration Blueprint kept as a single marked snapshot in `spirit-calibration/`; root copy replaced with a pointer; LORE-009 citation corrected to LORE-001
 - `03_OPVS_PLATFORM/README.md` marked as a January 2026 snapshot
 - GitHub settings guide updated to the current framing
+- LICENSE switched to AGPL-3.0-only (PR #58); README, AGENTS.md and Copilot instructions updated to match
 
 ## 2026-10 Naming, architecture, and open PRs
 - Product name settled on 2026-10-24: Trail Scribe, which keeps the Author's Trail. OPVS 47 names the framework and body of work (adopted 2026-10-06)
