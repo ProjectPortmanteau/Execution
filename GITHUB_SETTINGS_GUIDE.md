@@ -8,20 +8,20 @@ Follow these steps to update the public-facing metadata for the **ProjectPortman
 1. Navigate to the repository home page on GitHub.
 2. Click the gear icon (⚙️) next to the **About** section on the right-hand side.
 3. Paste the following into the **Description** field:
- > A recursive creative ecosystem: knowledge graph, AI calibration framework, and execution methodology built on the Bean primitive. Sell calibration, not inference.
+ > The public build record of Project Portmanteau and Trail Scribe, an ERP for storytelling from iLL Port Studios. Bean knowledge graph, semantic commits, and local-first Spirits.
 4. Add the following **Topics** (prioritized for discoverability):
  - `knowledge-graph`
  - `ai-calibration`
- - `byok`
+ - `open-weight`
+ - `local-first`
  - `multi-agent`
  - `semantic-commits`
- - `typescript`
  - `postgresql`
  - `spirit-marketplace`
  - `provenance`
  - `knowledge-management`
  - `llm`
- - `opvs`
+ - `opvs-47`
  - `recursive-systems`
  - `pfe-methodology`
  - `semantic-git`
@@ -35,13 +35,13 @@ Follow these steps to update the public-facing metadata for the **ProjectPortman
 2. Click **Draft a new release**.
 3. In the **Tag** field, enter: `v1.0.0`
 4. Set **Target** to `main`.
-5. Set **Release title** to: `Genesis: 85 beans, BYOK architecture, Boolean live, Spirit Calibration Blueprint`
+5. Set **Release title** to: `Genesis: Trail Scribe build record, Bean registry, February Playground snapshot`
 6. In the description, summarize the key components:
- - 85 beans across 7 layers (0–6) with provenance tracking
- - Git-to-Mint pipeline with semantic commit tags
- - Spirit Calibration Genesis Blueprint V1.1
- - BYOK model: sell calibration, not inference
- - CI/CD with Neon branch-per-PR
+ - Bean registry across 7 layers (0-6) with provenance tracking (counts from BEANS_MASTER_LEDGER.md at release time)
+ - Semantic commit parser with five tags
+ - Spirit Calibration Genesis Blueprint V1.1 (February snapshot)
+ - Principled Playground results, including the null result
+ - CI with Neon branch-per-PR
 7. Click **Publish release**.
 
 > **Why releases matter:** Repositories with zero releases and 100+ commits signal abandonment. A tagged release signals intent and maturity.
