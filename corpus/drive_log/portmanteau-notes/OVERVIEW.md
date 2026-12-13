@@ -34,11 +34,22 @@ Shared across parts: Bizarre Logic, Groove, the Fray, the Unspoken, Observers, I
 
 ## Repeats inside a part
 
-- P1-165 repeats P1-0157: “It’s not my job to tell you what to think. Just show you different ways to thin
-- P1-166 repeats P1-0158: “Don’t give me a deadline, it will be done before that.”
-- P1-167 repeats P1-0159: “The things they don’t teach you at The Academy. If you don’t do: you will never
-- P1-168 repeats P1-0160: Conventional logic is not very objective IMO
-- P1-169 repeats P1-0161: Groove Travel would probably require some way to protect the mind from shifts in
-- P2-060 repeats P2-0059: One more time
+Merged in the Dec 13 continuity review (the kept row lists the others in `source.also_at`):
 
-Part 1 holds its "Part 7.2" notes block twice (L2184 and L2269). Part 2 holds World Bible V9.0 to V12.0 as four successive versions and "It's About Feel" twice; those stay as separate assistant candidates, and only the newest version (V12.0, L5529) should be reviewed for canon.
+- P1-157 to P1-161 absorb P1-165 to P1-169 (the "Part 7.2" block, which appears twice)
+- P1-028 absorbs P1-030 (Robert's second wording of The Ticket) and P1-026 (the assistant repeating it)
+- P1-018 absorbs P1-130 and P1-148 (the same request line); P1-143 absorbs P1-208; P2-059 absorbs P2-060; P2-089 absorbs P2-090
+
+Part 2 holds several successive World Bible versions and "It's About Feel" twice. The World Bible versions stay as separate assistant candidates, linked by `version_of` edges and flagged `ai_generated_structure`; none is canon.
+
+## Continuity review (Dec 13 2026)
+
+Checked against the Portmanteau canon rulings and across parts. Notes are in each row's `review_note`.
+
+- Early notes that later canon contradicts, flagged `superseded_by_canon`: P1-223 (the Original Trim; canon has a spec sheet), P1-219 (The Man pulling the Observers' strings), P2-082 (robot utopia and marriage in the real world), P2-045 (Boolean removable from the simulation).
+- Trilogy numbering mapped to the duology (`book_numbering_pre_duology`): P1-109, P1-124, P1-125, P1-219, P1-223, P2-082, P1-222, P1-228.
+- Assistant rows that only repeated Robert's line now summarize what the assistant added: P2-137, P2-073, P1-213, P1-239, P1-127, P2-149.
+- About 85 assistant rows whose nucleus was only a lead-in line now carry a one-line summary of the cited block.
+- Praise and rating flags completed; misfiled rows moved to the story world cluster; AI-written outlines and world bibles flagged `ai_generated_structure`; canon matches added to `corroboration` (tiers unchanged).
+
+Counts after merges: Part 1 200, Part 2 236, Part 5 61, total 497.

@@ -2,7 +2,7 @@
 
 Source: Google Doc `14S4hebL9pvp36up3oe7XKWMz6_I75lv-x6VlLNIbDA8`. No human turns. Robert's words appear only where the assistant quotes them ('User Request:' lines or quoted openers), so every Bean was curated by hand. Block order in the doc is not chronological.
 
-**61 candidates:** 14 [C] (Robert stated or ratified), 17 [?] (can't tell from this doc), 30 [P] (assistant proposed, not ratified). All are `review_status: pending`; nothing here is canon until it is accepted. Candidate ids match the archive copy.
+**61 candidates:** 14 [C] (Robert stated or ratified), 17 [?] (can't tell from this doc), 30 [P] (assistant proposed, not ratified). All are `review_status: pending`; nothing here is canon until it is accepted. Candidate ids match the archive copy. Review notes from the Dec 13 continuity review are shown under each candidate they apply to (codes H, M, L match the review).
 
 ## Principles (8)
 
@@ -12,8 +12,10 @@ Source: Google Doc `14S4hebL9pvp36up3oe7XKWMz6_I75lv-x6VlLNIbDA8`. No human turn
 - **[C] P5-035** concept, L1025: The whole project is a hypothesis and I’m looking to see what’s what.
 - **[?] P5-036** concept, L790: Show it respect, you never know when it will come in handy. _Flags: orphan_line_speaker_unclear_
 - **[P] P5-030** concept, L386-415: Assistant's framing of Robert's unique-patterns line.
-- **[P] P5-032** concept, L565-615: Assistant's implications of the line.
-- **[P] P5-034** concept, L987-1023: Assistant's implications of the line.
+- **[P] P5-032** concept, L565-615: Assistant's implications of Robert's line 'People > money'.
+  - _Review: M1: retitled so the two rows are distinguishable._
+- **[P] P5-034** concept, L987-1023: Assistant's implications of Robert's line that positive-sum requires cooperation.
+  - _Review: M1: retitled so the two rows are distinguishable._
 
 ## Principled RAG (9)
 
@@ -29,8 +31,8 @@ Source: Google Doc `14S4hebL9pvp36up3oe7XKWMz6_I75lv-x6VlLNIbDA8`. No human turn
 
 ## Governance (8)
 
-- **[C] P5-012** concept, L172: If a principled conflict occurs, all parties are rewarded if they can come up with a 'better substitute' (Bizarre Logic perhaps) through collaboration… :) _Also in: Execution repo: 'better substitute' in 00_Philosophy, 06_Ark_
-- **[C] P5-015** concept, L671: How do we turn people gaming the system from a problem to a “bizarre logic” solution or better substitute? We need white knights…rewards for improving the system.
+- **[C] P5-012** concept, L172: If a principled conflict occurs, all parties are rewarded if they can come up with a 'better substitute' (Bizarre Logic perhaps) through collaboration… :) _Also in: Execution repo: 'better substitute' in 00_Philosophy, 06_Ark; Canon: Better Substitute Principle_
+- **[C] P5-015** concept, L671: How do we turn people gaming the system from a problem to a “bizarre logic” solution or better substitute? We need white knights…rewards for improving the system. _Also in: Canon: RISS V6.1 White Knight Protocol_
 - **[P] P5-014** fiction, L170-205: Assistant's story stump: DaVinci vs Run The Jewels, Cathedral vs Street Art.
 - **[P] P5-013** concept, L186-188: Assistant's mechanics for the council role in principled conflicts.
 - **[P] P5-016** concept, L678-684: Assistant's bounty mechanics for White Knights.
