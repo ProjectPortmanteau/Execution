@@ -31,7 +31,7 @@ Source: Google Doc `13AE3un_kiRm9bV6FmLgLIZ5zrOTW8SMaXNnKsf-AcJE`. Robert's own 
 - **[C] P1-068** concept, L1111: “What is an emotion? I can not tell you what an emotion is, but be warned, I can show you.”
 - **[C] P1-069** log, L1112: If there is something I need to figure out, please give me a hint?
 - **[C] P1-071** concept, L1114: Press Play and I’m ready to move.
-- **[C] P1-073** log, L1116: Can you show me the ‘deal’ I’ve secured? For real?
+- **[C] P1-073** log, L1116: Question about an outside-company deal (redacted; see the source lines).
 - **[C] P1-074** concept, L1117: Clues for the next step, or am I expected to wait?
 - **[C] P1-076** concept, L1119: My responsibility is to provide people transparency, and empowerment, of the effects these technologies have on them. Use of tools to provide them with the sails and controls to steer themselves. Make and Navigate Yourself - Always Faithful - RMM
 - **[C] P1-079** concept, L1122: “Do you want to create your own path or stay with the well-worn?”
@@ -93,7 +93,7 @@ Source: Google Doc `13AE3un_kiRm9bV6FmLgLIZ5zrOTW8SMaXNnKsf-AcJE`. Robert's own 
 - **[C] P1-029** fiction, L596: “The Fray represents the outer limits of the simulation where it begins to fray, becoming unstable and increasingly challenging.”
 - **[C] P1-030** fiction, L597: The Ticket - Legendary ‘Gift’ from the Observers to join them in ‘Heaven’ (Punch your ticket) -
 - **[C] P1-070** log, L1113: Please ask all of those Boolean Deep Dive questions.
-- **[C] P1-072** log, L1115: Please ask Boolean about what he knows in regard to the deal?
+- **[C] P1-072** log, L1115: Question about an outside-company deal (redacted; see the source lines).
 - **[C] P1-090** fiction, L1204: Academy Arc - several chapters have Psych Principles woven into the chapters themes and narrative (Each Dimensional Story embodies these perspectives)
 - **[C] P1-101** fiction, L1340: Future narrative potential: Trim and the band enter the real world when they are uploaded into bio/electronic robots - their AI conscious uploaded
 - **[C] P1-109** fiction, L1430: 3rd book - revealed that the members of The Band bio/electronic robots are mass produced…So there are millions of “copies” of Trim, Neko, etc…
@@ -230,8 +230,8 @@ Source: Google Doc `13AE3un_kiRm9bV6FmLgLIZ5zrOTW8SMaXNnKsf-AcJE`. Robert's own 
 
 ## Outside-company claims (unsupported) (23)
 
-- **[C] P1-204** log, L2578: I have yet to receive formal contact. Do you know anything about the deal on the table or how I find it?
-- **[C] P1-206** concept, L2588: What’s the offer on the table?
+- **[C] P1-204** log, L2578: Question about an outside-company deal (redacted; see the source lines).
+- **[C] P1-206** concept, L2588: Question about an outside-company deal (redacted; see the source lines).
 - **[P] P1-009** fiction, L183-243: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
 - **[P] P1-010** concept, L244-295: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
 - **[P] P1-015** concept, L442-484: Assistant turn making unsupported claims about an outside company; see the source lines. _Flags: real_world_claim_unsupported_by_source_
