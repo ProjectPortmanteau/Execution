@@ -4,7 +4,7 @@
 
 `knowledge-graph` · `provenance` · `open-weight` · `local-first` · `spirit-marketplace` · `semantic-git` · `opvs-47`
 
-Built by [Robert Miller](https://github.com/ProjectPortmanteau) · iLL Port Studios · 2023-2026
+Built by [Robert Miller](https://github.com/ProjectPortmanteau) · iLL Port Studios
 
 This repo is built in public. History is part of the work: older files are archived or annotated, not deleted, and every snapshot says where the current version lives.
 
@@ -49,14 +49,14 @@ Tags live in Shell as retrieval shortcuts. They are never the sole source of wha
 
 -----
 
-## Where Things Stand (2026-12-11)
+## Where Things Stand (2026-12-30)
 
 |Component                           |Status            |Notes                                                                                          |
 |------------------------------------|------------------|-----------------------------------------------------------------------------------------------|
 |Village Phase 2 with GitHub OAuth   |Shipped (Groove-Shift)|Groove-Shift is the main app and lives in a separate repository                            |
 |Sandbox onboarding ritual           |Shipped (Groove-Shift)|The front door for new Village members                                                     |
 |Trail recording every decision      |Shipped (Groove-Shift)|                                                                                           |
-|PEP Talk                            |Shipped (Groove-Shift), partial|Scaffold in place; its LLM layer is not wired yet                                 |
+|PEP Talk                            |Shipped (Groove-Shift), partial|Scaffold in place in Groove-Shift; its LLM layer is Open PR #54                   |
 |Bean registry and Ark-to-Soil sync  |In this repo      |Express, raw SQL via `pg`, PostgreSQL on Neon                                                  |
 |Semantic commit parser              |In this repo      |Five tags: SPARK, BLOCKER, SOLUTION, LORE, PODIUM                                              |
 |Principled Playground               |In this repo      |February 2026 prototype; see the results below, including the ones that did not hold          |
@@ -64,9 +64,13 @@ Tags live in Shell as retrieval shortcuts. They are never the sole source of wha
 |Claude chat export ingestion        |Open PR #50       |`corpus_raw` and `corpus_candidate` tables plus a review page                                  |
 |Boolean agent core                  |Open PR #51       |On Qwen3.5-4B (Apache 2.0)                                                                     |
 |Layer 2 roadmap draft and status sync|Open PR #52      |Archives the February roadmap, adds the current draft and its changelog                       |
+|Trail Scribe first slice            |Open PR #57       |Sign-in page at `/trail`: capture Utterances word for word, rulings, search; nothing on the Trail can be deleted|
+|PEP Talk LLM layer                  |Open PR #54       |Turns a PEP Talk candidate into a question for debate; no model provider chosen yet          |
+|Bean candidates from Portmanteau notes|Open PR #59     |Candidates for review only; nothing added to `beans/`                                          |
 |Terminology and prior art           |Open PR #53       |Every coined term mapped to its nearest prior art, with open decisions for the author         |
 |`viberank` CLI                      |Open PR #43       |Based on a pre-rewrite commit                                                                  |
 |Self-managed VPS hosting            |Planned           |Moving off Neon and Replit                                                                     |
+|Trail Scribe on illportstudios.com  |Planned           |                                                                                               |
 |Device-local knowledge graph        |Planned           |Each person's graph in device-local SQLite; the shared Village graph and crystallization stay on Postgres|
 |Polygon minting                     |Planned           |Schema fields exist; no contracts deployed; current status not confirmed                       |
 

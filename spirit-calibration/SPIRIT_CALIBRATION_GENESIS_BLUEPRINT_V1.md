@@ -45,6 +45,8 @@ At inference time, the platform queries the Bean Graph for Beans relevant to the
 
 ### 1.3 The Integrity Layer (MDS Meaning Drift Safeguard)
 
+> **Note, 2026-12-30:** MDS stands for Moral Defense System (the author's ruling, Dec 2026). "Meaning Drift Safeguard" is the February 2026 expansion, kept here as part of the snapshot.
+
 MDS detects when the LLM engine drifts from calibration. Three drift signals:
 
 1. **Sycophantic Agreement** The Spirit agrees with a user's incorrect claim instead of correcting it. This is the most common drift pattern because LLMs are trained on human-preference data that rewards agreement.

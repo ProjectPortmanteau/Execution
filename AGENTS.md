@@ -2,12 +2,12 @@
 
 Rules for any coding agent working in ProjectPortmanteau/Execution (Claude Code, Copilot, Codex, or others). `.github/copilot-instructions.md` adds Bean formatting and contribution detail; where the two differ, this file is newer.
 
-Last updated: 2026-12-11.
+Last updated: 2026-12-30.
 
 ## What this repo is, and is not
 
 - **Is:** the public build record of Project Portmanteau and Trail Scribe. It holds the Bean registry (`beans/`), the Ark-to-Soil sync, the semantic commit parser, the February 2026 Principled Playground, and the docs.
-- **Is not:** Groove-Shift. Groove-Shift is the main app and lives in a separate repository. Its auth, Village, Sandbox, Trail, and PEP Talk code are not here. Do not describe Groove-Shift's security internals in this repo.
+- **Is not:** Groove-Shift. Groove-Shift is the main app and lives in a separate repository. Its auth, Village, Sandbox, Trail, and PEP Talk candidate detector are not here. Open PR #54 adds only PEP Talk's LLM layer to this repo, and open PR #57 adds a separate Trail Scribe module. Do not describe Groove-Shift's security internals in this repo.
 
 ## Stack
 
@@ -26,6 +26,11 @@ Planned, not done: hosting moves off Neon and Replit to a self-managed VPS. Each
 - **iLL Port Studios:** the maker.
 - **OPVS 47:** the framework and body of work. Bare "OPVS" is the earlier form. Do not lead the product name with OPVS.
 - **Utterance:** one verbatim statement of the author before it becomes a ruling. It is the only feature name to use publicly.
+
+## Terms
+
+- **MDS** means Moral Defense System (author's ruling, Dec 2026). The February Blueprint's "Meaning Drift Safeguard" is not the canon name.
+- **Boolean** is always spelled Boolean.
 
 ## The Bean
 
@@ -61,6 +66,8 @@ Four layers, one verb each: Nucleus **is**, Corona **means**, Echo **did**, Shel
 
 ### Writing
 - Plain, direct prose. No em-dashes. No trademark symbols.
+- No line counts, commit counts, or build dates in new public material (README, docs, agent prompts).
+- Narrative production notes, raw story material, and personal or family details stay out of this repo.
 
 ## Decisions that belong to the author
 

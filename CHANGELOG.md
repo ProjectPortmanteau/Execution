@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12 Docs sync, second pass
+- LICENSE switched to AGPL-3.0-only (PR #58, merged)
+- README status table adds open PRs #54 (PEP Talk LLM layer), #57 (Trail Scribe first slice) and #59 (Bean candidates from Portmanteau notes), and Trail Scribe on illportstudios.com as planned
+- MDS recorded as Moral Defense System; the February Blueprint keeps its old expansion with a dated note
+- AGENTS.md adds the MDS and Boolean spellings and the rule against line counts, commit counts and build dates in public material
+- Build-date range removed from the README header
+
 ## 2026-12 Docs sync
 - README.md and START_HERE.md rewritten to the current state: product name Trail Scribe, the Author's Trail, OPVS 47, the four-verb Bean, the current Spirit direction, and a dated status table with honest labels
 - February claims that did not hold removed from current docs; the Kaggle capstone null result recorded
