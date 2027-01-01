@@ -156,7 +156,8 @@ Execution/
 │   ├── 06_Layer_6_Ark_Consolidated.md     # The Ark: index of the public Bean record
 │   └── _sources.json           # Registry and provenance mapping (not a Bean)
 ├── docs/                       # Extended documentation
-│   └── GENESIS_ENGINE_README.md           # Backend technical docs
+│   ├── GENESIS_ENGINE_README.md           # Backend technical docs
+│   └── narrative/DREAM_DUMP_2026-12.md    # Raw story material, draft, not canon
 ├── playground/                 # Principled Playground prototype (February 2026)
 ├── roadmap/                    # Product roadmap
 ├── spirit-calibration/         # Spirit Calibration Blueprint V1.1 (February snapshot)

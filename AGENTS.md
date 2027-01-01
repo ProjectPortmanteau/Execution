@@ -67,7 +67,7 @@ Four layers, one verb each: Nucleus **is**, Corona **means**, Echo **did**, Shel
 ### Writing
 - Plain, direct prose. No em-dashes. No trademark symbols.
 - No line counts, commit counts, or build dates in new public material (README, docs, agent prompts).
-- Narrative production notes, raw story material, and personal or family details stay out of this repo.
+- Personal or family details stay out of this repo. Narrative production notes and raw story material stay out too, unless the author approves a file: `docs/narrative/DREAM_DUMP_2026-12.md` was approved on 2026-12-31 and is a draft, not canon.
 
 ## Decisions that belong to the author
 

@@ -6,6 +6,7 @@
 - MDS recorded as Moral Defense System; the February Blueprint keeps its old expansion with a dated note
 - AGENTS.md adds the MDS and Boolean spellings and the rule against line counts, commit counts and build dates in public material
 - Build-date range removed from the README header
+- `docs/narrative/DREAM_DUMP_2026-12.md` added on the author's approval: the sorted Dream Dump with the Dec 29 and Dec 30 mini-dumps and the Trim and Boolean tone note, marked as a draft, not canon
 
 ## 2026-12 Docs sync
 - README.md and START_HERE.md rewritten to the current state: product name Trail Scribe, the Author's Trail, OPVS 47, the four-verb Bean, the current Spirit direction, and a dated status table with honest labels
