@@ -1,3 +1,5 @@
+**SNAPSHOT, Jan 2026. The Google AI Studio integration and model names here are from January 2026 and are not current. Current state: [README.md](../README.md).**
+
 # OPVS Platform - Omniversal Project Vision System
 
 ## Overview
