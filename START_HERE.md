@@ -126,7 +126,7 @@ The Village has three kinds of tenants:
 
 As of December 2026:
 
-- **Shipped in Groove-Shift** (the main app, in a separate repository): the Village with GitHub sign-in, the **Sandbox** that lets a new member arrive and get oriented, and a Trail that records every decision.
+- **Shipped in Groove-Shift** (the main app, in a separate repository): the Village with GitHub sign-in, the **Sandbox** that lets a new member arrive and get oriented, and a Trail that records every decision. Groove-Shift is not publicly accessible at the moment.
 - **In review:** the first working slice of Trail Scribe, where the author records Utterances word for word and turns them into rulings that can't be deleted.
 - **In progress:** Boolean's agent core on an open-weight model, PEP Talk's conversation layer, and bringing in past writing as source material.
 - **Planned:** moving each person's knowledge graph onto their own device, and moving the server off its current host.

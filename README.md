@@ -49,11 +49,11 @@ Tags live in Shell as retrieval shortcuts. They are never the sole source of wha
 
 -----
 
-## Where Things Stand (2026-12-30)
+## Where Things Stand (2027-01-01)
 
 |Component                           |Status            |Notes                                                                                          |
 |------------------------------------|------------------|-----------------------------------------------------------------------------------------------|
-|Village Phase 2 with GitHub OAuth   |Shipped (Groove-Shift)|Groove-Shift is the main app and lives in a separate repository                            |
+|Village Phase 2 with GitHub OAuth   |Shipped (Groove-Shift)|Groove-Shift is the main app and lives in a separate repository. It is not publicly accessible at the moment|
 |Sandbox onboarding ritual           |Shipped (Groove-Shift)|The front door for new Village members                                                     |
 |Trail recording every decision      |Shipped (Groove-Shift)|                                                                                           |
 |PEP Talk                            |Shipped (Groove-Shift), partial|Scaffold in place in Groove-Shift; its LLM layer is Open PR #54                   |
@@ -74,7 +74,7 @@ Tags live in Shell as retrieval shortcuts. They are never the sole source of wha
 |Device-local knowledge graph        |Planned           |Each person's graph in device-local SQLite; the shared Village graph and crystallization stay on Postgres|
 |Polygon minting                     |Planned           |Schema fields exist; no contracts deployed; current status not confirmed                       |
 
-Scale: one person. Four shipped apps: Groove-Shift (the main app), Groove-Chatbot, Groove-Graph, and Dual-Agent-Synthesis.
+Scale: one person. Four shipped apps: Groove-Shift (the main app), Groove-Chatbot, Groove-Graph, and Dual-Agent-Synthesis. None of them is publicly accessible at the moment.
 
 -----
 

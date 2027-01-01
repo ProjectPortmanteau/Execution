@@ -25,7 +25,7 @@ Follow these steps to update the public-facing metadata for the **ProjectPortman
  - `recursive-systems`
  - `pfe-methodology`
  - `semantic-git`
-5. In the **Website** field, add the Groove-Shift deployment URL.
+5. Leave the **Website** field empty for now: Groove-Shift is not publicly accessible at the moment. Add its URL once it is.
 6. Click **Save changes**.
 
 > **Why topics matter:** GitHub topics enable discoverability through GitHub's Explore page, search filters, and topic-based collections. They also signal to search engines that this content is worth indexing.
