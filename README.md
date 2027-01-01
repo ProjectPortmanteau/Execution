@@ -74,7 +74,7 @@ Tags live in Shell as retrieval shortcuts. They are never the sole source of wha
 |Device-local knowledge graph        |Planned           |Each person's graph in device-local SQLite; the shared Village graph and crystallization stay on Postgres|
 |Polygon minting                     |Planned           |Schema fields exist; no contracts deployed; current status not confirmed                       |
 
-Scale: one person. Four shipped apps: Groove-Shift (the main app), Groove-Chatbot, Groove-Graph, and Dual-Agent-Synthesis. None of them is publicly accessible at the moment.
+Scale: one person. Four shipped apps: Groove-Shift (the main app), Groove-Chatbot, Groove-Graph, and Dual-Agent-Synthesis. Groove-Shift is not publicly accessible at the moment.
 
 -----
 
