@@ -7,6 +7,7 @@
 - AGENTS.md adds the MDS and Boolean spellings and the rule against line counts, commit counts and build dates in public material
 - Build-date range removed from the README header
 - README, START_HERE and the settings guide note that Groove-Shift is not publicly accessible at the moment
+- Landing page (`public/index.html`): the three green Live badges and the ONLINE badge now read Not publicly accessible at the moment
 - `docs/narrative/DREAM_DUMP_2026-12.md` added on the author's approval: the sorted Dream Dump with the Dec 29 and Dec 30 mini-dumps and the Trim and Boolean tone note, marked as a draft, not canon
 
 ## 2026-12 Docs sync
